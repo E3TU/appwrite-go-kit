@@ -5,15 +5,15 @@ import (
 	"testing"
 )
 
-func newTestService(public, bucket, project string) *Service {
+func newTestService(endpoint, bucket, project string) *Service {
 	return &Service{
 		defaultBucketID: bucket,
-		publicEndpoint:  public,
+		endpoint:        endpoint,
 		projectID:       project,
 	}
 }
 
-func TestPublicFileURLUsesPublicEndpoint(t *testing.T) {
+func TestPublicFileURLUsesEndpoint(t *testing.T) {
 	s := newTestService("https://appwrite.example.com/v1/", "files", "proj")
 
 	got, err := s.PublicFileURL("files", "abc")
@@ -42,16 +42,16 @@ func TestPublicPreviewURLFallsBackToDefaultBucket(t *testing.T) {
 func TestPublicURLRequiresEndpoint(t *testing.T) {
 	s := newTestService("", "files", "proj")
 
-	if _, err := s.PublicFileURL("files", "abc"); !errors.Is(err, ErrNoPublicEndpoint) {
-		t.Fatalf("error = %v, want ErrNoPublicEndpoint", err)
+	if _, err := s.PublicFileURL("files", "abc"); !errors.Is(err, ErrNoEndpoint) {
+		t.Fatalf("error = %v, want ErrNoEndpoint", err)
 	}
 }
 
 func TestPublicURLRequiresBucket(t *testing.T) {
 	s := newTestService("https://example.com/v1", "", "proj")
 
-	if _, err := s.PublicFileURL("", "abc"); !errors.Is(err, ErrNoPublicEndpoint) {
-		t.Fatalf("error = %v, want ErrNoPublicEndpoint", err)
+	if _, err := s.PublicFileURL("", "abc"); !errors.Is(err, ErrNoEndpoint) {
+		t.Fatalf("error = %v, want ErrNoEndpoint", err)
 	}
 }
 

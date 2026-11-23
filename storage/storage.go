@@ -16,20 +16,19 @@ import (
 type Service struct {
 	sdk             *storage.Storage
 	defaultBucketID string
-	publicEndpoint  string
+	endpoint        string
 	projectID       string
 }
 
 // New builds a storage Service around an SDK client.
 //
-// publicEndpoint is the base for public URLs and is stored unchanged; it is
-// never rewritten to the internal endpoint. projectID is needed because public
-// file URLs are scoped per project.
-func New(c client.Client, defaultBucketID, publicEndpoint, projectID string) *Service {
+// endpoint is the base for file URLs and is stored unchanged. projectID is
+// needed because file URLs are scoped per project.
+func New(c client.Client, defaultBucketID, endpoint, projectID string) *Service {
 	return &Service{
 		sdk:             storage.New(c),
 		defaultBucketID: defaultBucketID,
-		publicEndpoint:  publicEndpoint,
+		endpoint:        endpoint,
 		projectID:       projectID,
 	}
 }
@@ -44,6 +43,5 @@ func (s *Service) DefaultBucketID() string {
 	return s.defaultBucketID
 }
 
-// ErrNoPublicEndpoint reports URL building without a configured public
-// endpoint.
-var ErrNoPublicEndpoint = errors.New("storage: public endpoint not configured")
+// ErrNoEndpoint reports URL building without a configured endpoint.
+var ErrNoEndpoint = errors.New("storage: endpoint not configured")

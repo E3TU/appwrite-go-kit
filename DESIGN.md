@@ -5,7 +5,7 @@
 - Self-hosted Appwrite only; no cloud defaults anywhere.
 - Capabilities return the real Appwrite SDK objects; no wrapper types of our own.
 - Own logic is limited to: config wiring, session extraction, `RequireUser`, public URL building.
-- `Config` carries both `Endpoint` (internal, used by the SDK) and `PublicEndpoint` (used for browser-facing URLs); never merged.
+- `Config` carries a single `Endpoint`: the SDK calls and browser-facing file URLs both use it. No separate public endpoint.
 - Capabilities are optional and independent via pointer blocks `Auth`, `Storage`, `DB`, `Functions`; a nil block means disabled.
 - Disabled capability: accessor returns `(nil, false)`.
 - No env reads inside library packages; only `cmd/appwrite-base/env.go` parses env and builds `Config`.

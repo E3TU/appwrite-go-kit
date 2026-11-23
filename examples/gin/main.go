@@ -17,12 +17,11 @@ import (
 
 func main() {
 	cfg := base.Config{
-		ProjectID:      "example-project",
-		APIKey:         "standard_...",
-		Endpoint:       "http://appwrite.local/v1",
-		PublicEndpoint: "https://appwrite.example.com/v1",
-		Auth:           &base.AuthConfig{},
-		DB:             &base.DBConfig{DatabaseID: "main"},
+		ProjectID: "example-project",
+		APIKey:    "standard_...",
+		Endpoint:  "https://appwrite.example.com/v1",
+		Auth:      &base.AuthConfig{},
+		DB:        &base.DBConfig{DatabaseID: "main"},
 	}
 
 	b, err := base.New(cfg)

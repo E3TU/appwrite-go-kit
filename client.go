@@ -11,8 +11,8 @@ import (
 
 // newClient creates the Appwrite SDK client used by enabled capabilities.
 //
-// The client is built from Config.Endpoint only, never PublicEndpoint, and the
-// constructor performs no network I/O. The SDK at the pinned version exposes
+// The client is built from Config.Endpoint and the constructor performs no
+// network I/O. The SDK at the pinned version exposes
 // no option helpers, so fields are set directly.
 func newClient(cfg Config) (client.Client, error) {
 	if err := validateClientConfig(cfg); err != nil {

@@ -6,8 +6,7 @@ import (
 	"strings"
 )
 
-// Public file URLs are rooted at the configured public endpoint and include
-// the project id. The internal endpoint must never appear here.
+// File URLs are rooted at the instance endpoint and include the project id.
 
 // PublicFileURL returns the public download URL for fileID in bucketID.
 //
@@ -24,23 +23,23 @@ func (s *Service) PublicPreviewURL(bucketID, fileID string) (string, error) {
 }
 
 func (s *Service) publicURL(bucketID, fileID, mode string) (string, error) {
-	if s.publicEndpoint == "" {
-		return "", ErrNoPublicEndpoint
+	if s.endpoint == "" {
+		return "", ErrNoEndpoint
 	}
 	if bucketID == "" {
 		bucketID = s.defaultBucketID
 	}
 	if bucketID == "" {
-		return "", fmt.Errorf("%w: no bucket given and no default configured", ErrNoPublicEndpoint)
+		return "", fmt.Errorf("%w: no bucket given and no default configured", ErrNoEndpoint)
 	}
 	if fileID == "" {
-		return "", fmt.Errorf("%w: file id is required", ErrNoPublicEndpoint)
+		return "", fmt.Errorf("%w: file id is required", ErrNoEndpoint)
 	}
 	if s.projectID == "" {
-		return "", fmt.Errorf("%w: project id is required", ErrNoPublicEndpoint)
+		return "", fmt.Errorf("%w: project id is required", ErrNoEndpoint)
 	}
 
-	base := strings.TrimRight(s.publicEndpoint, "/")
+	base := strings.TrimRight(s.endpoint, "/")
 	u := base + "/storage/buckets/" + url.PathEscape(bucketID) +
 		"/files/" + url.PathEscape(fileID) + "/" + mode
 

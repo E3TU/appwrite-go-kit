@@ -47,7 +47,7 @@ func New(cfg Config) (*Base, error) {
 		b.auth = auth.New(c, sessionCookieName(cfg))
 	}
 	if cfg.Storage != nil {
-		b.storage = storage.New(c, cfg.Storage.DefaultBucketID, cfg.PublicEndpoint, cfg.ProjectID)
+		b.storage = storage.New(c, cfg.Storage.DefaultBucketID, cfg.Endpoint, cfg.ProjectID)
 	}
 	if cfg.DB != nil {
 		b.db = database.New(c, cfg.DB.DatabaseID)

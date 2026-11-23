@@ -14,8 +14,7 @@ import (
 //
 //	APPWRITE_PROJECT_ID        required  base.Config.ProjectID
 //	APPWRITE_API_KEY           required  base.Config.APIKey
-//	APPWRITE_ENDPOINT          required  base.Config.Endpoint (internal)
-//	APPWRITE_PUBLIC_ENDPOINT   required  base.Config.PublicEndpoint
+//	APPWRITE_ENDPOINT          required  base.Config.Endpoint
 //	APPWRITE_COOKIE_NAME       optional  base.Config.CookieName
 //	APPWRITE_TIMEOUT           optional  base.Config.Timeout (Go duration)
 //	APPWRITE_SELF_SIGNED       optional  base.Config.SelfSigned ("true"/"false")
@@ -36,7 +35,6 @@ func loadEnv() (base.Config, error) {
 	cfg.ProjectID = strings.TrimSpace(os.Getenv("APPWRITE_PROJECT_ID"))
 	cfg.APIKey = strings.TrimSpace(os.Getenv("APPWRITE_API_KEY"))
 	cfg.Endpoint = strings.TrimSpace(os.Getenv("APPWRITE_ENDPOINT"))
-	cfg.PublicEndpoint = strings.TrimSpace(os.Getenv("APPWRITE_PUBLIC_ENDPOINT"))
 	if cfg.CookieName = strings.TrimSpace(os.Getenv("APPWRITE_COOKIE_NAME")); cfg.CookieName == "" {
 		cfg.CookieName = "a_session_" + cfg.ProjectID
 	}
