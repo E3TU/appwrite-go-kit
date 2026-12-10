@@ -22,15 +22,14 @@ func main() {
 
 var errNoArgs = errors.New("no subcommand given")
 
-// dispatch routes subcommands to serve and verify.
+// dispatch routes subcommands. serve lives in the reference app; this binary
+// only checks a deployment.
 func dispatch(args []string) error {
 	if len(args) == 0 {
 		return errNoArgs
 	}
 
 	switch args[0] {
-	case "serve":
-		return serve()
 	case "verify":
 		return verify()
 	case "help", "-h", "--help":
@@ -45,7 +44,6 @@ func usage() {
 	fmt.Fprint(os.Stderr, `usage: appwrite-base <command>
 
 commands:
-  serve    run the example Gin server
   verify   check connectivity and configured resource ids
   help     show this help
 `)

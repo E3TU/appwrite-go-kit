@@ -95,17 +95,6 @@ func loadEnv() (base.Config, error) {
 	return cfg, nil
 }
 
-// listenAddr returns the address serve binds to.
-//
-// TODO: move APPWRITE_LISTEN into the documented variable list and into
-// Config once the config shape allows it.
-func listenAddr() string {
-	if addr := strings.TrimSpace(os.Getenv("APPWRITE_LISTEN")); addr != "" {
-		return addr
-	}
-	return ":8080"
-}
-
 // envBool reads an optional boolean. An unset variable is false.
 func envBool(key string) (bool, error) {
 	raw := strings.TrimSpace(os.Getenv(key))

@@ -6,8 +6,6 @@
 package database
 
 import (
-	"errors"
-
 	"github.com/appwrite/sdk-for-go/v7/client"
 	"github.com/appwrite/sdk-for-go/v7/tablesdb"
 )
@@ -35,6 +33,3 @@ func (s *Service) TablesDB() *tablesdb.TablesDB {
 func (s *Service) DatabaseID() string {
 	return s.databaseID
 }
-
-// ErrDisabled reports use of a database capability that is not configured.
-var ErrDisabled = errors.New("database: capability disabled")
