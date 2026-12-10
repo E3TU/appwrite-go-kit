@@ -1,9 +1,12 @@
 package auth
 
 import (
+	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/appwrite/sdk-for-go/v7/account"
+	"github.com/appwrite/sdk-for-go/v7/client"
 )
 
 // Session is the credential material found on an incoming request.
@@ -50,26 +53,28 @@ func ExtractSession(r *http.Request, header, cookieName string) (Session, error)
 
 // sdkVerify resolves a session secret through the SDK account API.
 //
-// It builds a per-request client so the caller's session is never stored on
-// the shared admin client.
+// It builds a per-request client so the caller's session, and the admin API
+// key, never leak onto the shared client.
 type sdkVerify struct {
 	s *Service
 }
 
 // Verify implements Verifier.
+//
+// The client is reduced to a plain user client: the API key is dropped, because
+// Appwrite ignores a session when the request also carries an admin key, and
+// the cookie is forwarded as the session cookie rather than a bespoke header.
 func (v sdkVerify) Verify(secret string) (*User, error) {
 	if secret == "" {
 		return nil, ErrNoSession
 	}
 
-	// Copy the value so the caller's session never lands on the shared client.
-	sessionClient := v.s.sdk
-	sessionClient.AddHeader("X-Appwrite-Session", secret)
+	c := anonymousClient(v.s.sdk)
+	c.AddHeader("Cookie", v.s.cookieName+"="+secret)
 
-	acc := account.New(sessionClient)
-	user, err := acc.Get()
+	user, err := account.New(c).Get()
 	if err != nil {
-		return nil, ErrSessionInvalid
+		return nil, fmt.Errorf("%w: %v", ErrSessionInvalid, err)
 	}
 
 	return &User{
@@ -77,4 +82,20 @@ func (v sdkVerify) Verify(secret string) (*User, error) {
 		Email: user.Email,
 		Name:  user.Name,
 	}, nil
+}
+
+// anonymousClient is a copy of c without the admin API key.
+//
+// The header map is copied, not mutated: the SDK client is a value but the map
+// is shared with the admin client.
+func anonymousClient(c client.Client) client.Client {
+	headers := make(map[string]string, len(c.Headers))
+	for k, val := range c.Headers {
+		if strings.EqualFold(k, "X-Appwrite-Key") {
+			continue
+		}
+		headers[k] = val
+	}
+	c.Headers = headers
+	return c
 }

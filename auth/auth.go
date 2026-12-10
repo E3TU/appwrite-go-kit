@@ -62,6 +62,17 @@ func (s *Service) CookieName() string {
 	return s.cookieName
 }
 
+// Verify resolves a session secret to the authenticated user.
+//
+// Exposed so an application can probe its own session handling, for example
+// from a diagnostic route.
+func (s *Service) Verify(secret string) (*User, error) {
+	if s.verify == nil {
+		return nil, ErrSessionInvalid
+	}
+	return s.verify.Verify(secret)
+}
+
 // Users returns the underlying SDK users service.
 func (s *Service) Users() *users.Users {
 	return s.users
