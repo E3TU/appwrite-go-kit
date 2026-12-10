@@ -1,15 +1,57 @@
 # appwrite-go-kit
 
-A thin layer over the Appwrite Go SDK for **self-hosted** deployments.
+A small Go library that connects a **self-hosted Appwrite** instance to a Go
+web service, without hiding Appwrite behind its own API.
 
-It validates one `Config`, builds the SDK client once, and hands back only the
-capabilities you enable. Everything else is the real SDK: rows are queried with
-the SDK `query` helpers, files are uploaded with `storage.CreateFile`, and
-functions are executed with `functions.CreateExecution`. No wrappers, no
-parallel API to learn.
+## What it is
 
-Requires Go 1.26.11 and `github.com/appwrite/sdk-for-go/v7` (pulled in
-automatically). Targets Appwrite 2.7.x.
+- A **setup layer**, not a client. You give it one `Config`; it builds the
+  Appwrite Go SDK client once and returns the SDK services you asked for.
+- **Optional capabilities.** Auth, database, storage and functions are switched
+  on individually. Anything you leave out is never built, and its accessor
+  returns `(nil, false)`.
+- **Four small additions** on top of the SDK: session middleware for Gin, a
+  `User` value read from the request, public file URLs, and a `verify` command
+  that checks a deployment.
+- **Self-hosted only.** One endpoint, no cloud assumptions.
+
+## What it is not
+
+- Not a wrapper around the Appwrite SDK. Rows, files and function executions
+  use the SDK's own methods and `query` helpers, so the Appwrite docs apply
+  unchanged.
+- Not a framework. No router, no models, no migrations, no ORM.
+- Not a config loader. It never reads environment variables; your `main`
+  parses them and passes a `Config`.
+
+## Example
+
+Before: every service repeats client setup, endpoint wiring, session parsing
+and error handling.
+
+```go
+clt := client.New()                 // plus endpoint, project, key, timeout
+svc := tablesdb.New(clt)
+rows, err := svc.ListRows(dbID, "todos", svc.WithListRowsQueries(q))
+```
+
+After: one config, one client, only the capabilities you enabled.
+
+```go
+b, err := base.New(base.Config{
+	ProjectID: "your-project",
+	APIKey:    "your-api-key",
+	Endpoint:  "https://appwrite.example.com/v1",
+	Auth:      &base.AuthConfig{},
+	DB:        &base.DBConfig{DatabaseID: "main"},
+})
+
+db, ok := b.DB()                   // (nil, false) when not configured
+rows, err := db.TablesDB().ListRows(db.DatabaseID(), "todos", ...)
+```
+
+Requires Go 1.26.11. Targets Appwrite 2.7.x. The `sdk-for-go/v7` dependency is
+pulled in automatically.
 
 ## Install
 
@@ -17,7 +59,7 @@ automatically). Targets Appwrite 2.7.x.
 go get github.com/E3TU/appwrite-go-kit
 ```
 
-## Use
+## Setting up
 
 ```go
 cfg := base.Config{
