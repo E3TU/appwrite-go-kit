@@ -1,4 +1,4 @@
-module github.com/e3tu/appwrite-base
+module github.com/E3TU/appwrite-go-kit
 
 go 1.26.11
 

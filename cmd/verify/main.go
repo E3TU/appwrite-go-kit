@@ -1,6 +1,9 @@
-// Command appwrite-base is the reference binary. It is the only place that
-// reads environment variables: env.go parses them into base.Config and the
-// library packages stay env-free.
+// Command verify checks a self-hosted Appwrite deployment against the
+// configuration in the environment.
+//
+// It is the only binary in this module and the only place that reads
+// environment variables: env.go parses them, and the library packages stay
+// env-free.
 package main
 
 import (
@@ -15,7 +18,7 @@ func main() {
 			usage()
 			os.Exit(2)
 		}
-		fmt.Fprintln(os.Stderr, "appwrite-base:", err)
+		fmt.Fprintln(os.Stderr, "verify:", err)
 		os.Exit(1)
 	}
 }
@@ -41,7 +44,7 @@ func dispatch(args []string) error {
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, `usage: appwrite-base <command>
+	fmt.Fprint(os.Stderr, `usage: go run ./cmd/verify <command>
 
 commands:
   verify   check connectivity and configured resource ids

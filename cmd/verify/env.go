@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/e3tu/appwrite-base"
+	"github.com/E3TU/appwrite-go-kit"
 )
 
 // Environment variables read by this binary (and nowhere else in the module).

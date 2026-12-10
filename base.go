@@ -7,11 +7,11 @@
 package base
 
 import (
+	"github.com/E3TU/appwrite-go-kit/auth"
+	"github.com/E3TU/appwrite-go-kit/database"
+	"github.com/E3TU/appwrite-go-kit/functions"
+	"github.com/E3TU/appwrite-go-kit/storage"
 	"github.com/appwrite/sdk-for-go/v7/client"
-	"github.com/e3tu/appwrite-base/auth"
-	"github.com/e3tu/appwrite-base/database"
-	"github.com/e3tu/appwrite-base/functions"
-	"github.com/e3tu/appwrite-base/storage"
 )
 
 // Base holds one configured Appwrite client plus the capabilities enabled in

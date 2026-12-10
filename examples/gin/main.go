@@ -1,4 +1,4 @@
-// Command gin is a runnable example of appwrite-base.
+// Command gin is a runnable example of appwrite-go-kit.
 //
 // It shows the whole chain in one file: build a Config in code, call base.New,
 // then guard a route with the auth middleware and read a row through the
@@ -9,9 +9,9 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/E3TU/appwrite-go-kit"
+	"github.com/E3TU/appwrite-go-kit/auth"
 	"github.com/appwrite/sdk-for-go/v7/query"
-	"github.com/e3tu/appwrite-base"
-	"github.com/e3tu/appwrite-base/auth"
 	"github.com/gin-gonic/gin"
 )
 

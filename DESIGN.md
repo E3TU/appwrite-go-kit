@@ -1,14 +1,14 @@
 # DESIGN
 
-- Module `github.com/e3tu/appwrite-base`; project folder `appwrite-go-kit/`; Go 1.26.11 (floor set by the SDK).
-- Library-first: apps import the root package and capability subpackages; `cmd/appwrite-base` is the only binary.
+- Module `github.com/E3TU/appwrite-go-kit`; project folder `appwrite-go-kit/`; Go 1.26.11 (floor set by the SDK).
+- Library-first: apps import the root package and capability subpackages; `cmd/verify` is the only binary.
 - Self-hosted Appwrite only; no cloud defaults anywhere.
 - Capabilities return the real Appwrite SDK objects; no wrapper types of our own.
 - Own logic is limited to: config wiring, session extraction, `RequireUser`, public URL building.
 - `Config` carries a single `Endpoint`: the SDK calls and browser-facing file URLs both use it. No separate public endpoint.
 - Capabilities are optional and independent via pointer blocks `Auth`, `Storage`, `DB`, `Functions`; a nil block means disabled.
 - Disabled capability: accessor returns `(nil, false)`.
-- No env reads inside library packages; only `cmd/appwrite-base/env.go` parses env and builds `Config`.
+- No env reads inside library packages; only `cmd/verify/env.go` parses env and builds `Config`.
 - No network I/O in constructors; `New` only stores dependencies and returns errors.
 - `database` targets TablesDB (not the legacy Databases API); queries use the SDK `query` helpers.
 - Gin is the only web framework dependency; no config or logging libraries.

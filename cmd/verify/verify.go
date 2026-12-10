@@ -9,9 +9,9 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/E3TU/appwrite-go-kit"
 	"github.com/appwrite/sdk-for-go/v7/query"
 	"github.com/appwrite/sdk-for-go/v7/users"
-	"github.com/e3tu/appwrite-base"
 )
 
 // verify runs connectivity and ID existence checks against the deployment.

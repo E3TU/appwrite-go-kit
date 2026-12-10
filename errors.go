@@ -4,5 +4,5 @@ import "errors"
 
 var (
 	// ErrInvalidConfig reports a Config that failed validation.
-	ErrInvalidConfig = errors.New("appwrite-base: invalid config")
+	ErrInvalidConfig = errors.New("appwrite-go-kit: invalid config")
 )
