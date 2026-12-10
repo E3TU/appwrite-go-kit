@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/appwrite/sdk-for-go/v7/query"
 	"github.com/appwrite/sdk-for-go/v7/users"
 	"github.com/e3tu/appwrite-base"
 )
@@ -93,7 +94,9 @@ func verify() error {
 // so this catches header or configuration mistakes the raw HTTP checks miss.
 func sdkProbe(b *base.Base) error {
 	svc := users.New(b.Client())
-	_, err := svc.List(svc.WithListQueries([]string{"limit(1)"}))
+	// Build the query with the SDK helper: Appwrite expects a JSON encoded
+	// query and rejects a hand-written "limit(1)".
+	_, err := svc.List(svc.WithListQueries([]string{query.Limit(1)}))
 	return err
 }
 
