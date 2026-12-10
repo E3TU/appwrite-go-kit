@@ -1,19 +1,46 @@
 # appwrite-go-kit
 
-A small Go library that connects a **self-hosted Appwrite** instance to a Go
-web service, without hiding Appwrite behind its own API.
+**Starter kit for self-hosted Appwrite in Go.** One file of setup instead of
+twenty: config, client, auth middleware and the services you actually use. Then
+you write your handlers against the normal Appwrite SDK.
 
-## What it is
+```go
+b, _ := base.New(base.Config{
+	ProjectID: "your-project",
+	APIKey:    "your-api-key",
+	Endpoint:  "https://appwrite.example.com/v1",
+	Auth:      &base.AuthConfig{},
+	DB:        &base.DBConfig{DatabaseID: "main"},
+})
 
-- A **setup layer**, not a client. You give it one `Config`; it builds the
-  Appwrite Go SDK client once and returns the SDK services you asked for.
-- **Optional capabilities.** Auth, database, storage and functions are switched
-  on individually. Anything you leave out is never built, and its accessor
-  returns `(nil, false)`.
-- **Four small additions** on top of the SDK: session middleware for Gin, a
-  `User` value read from the request, public file URLs, and a `verify` command
-  that checks a deployment.
-- **Self-hosted only.** One endpoint, no cloud assumptions.
+api := r.Group("/api")
+if svc, ok := b.Auth(); ok {
+	// session guard: 401 unless a valid Appwrite session is present
+	api.Use(svc.Middleware(""))
+}
+
+// b.DB() hands back the plain SDK service, bound to the configured database.
+db, _ := b.DB()
+```
+
+## What you get
+
+- **One `Config`.** Project, key, endpoint and per-capability settings in a
+  single struct. Validation happens once, at startup.
+- **One client.** The Appwrite SDK client is built once and shared by every
+  capability, instead of being rebuilt in each service.
+- **Optional capabilities.** Auth, database, storage and functions switch on
+  individually. A capability you leave out is never built; its accessor
+  returns `(nil, false)` and the rest of the app still works.
+- **The pieces Appwrite does not ship.** Gin session middleware that verifies
+  the Appwrite session cookie and fails closed with 401, a `User` value read
+  back from the request, browser-facing file URLs, and a `verify` command for
+  checking a deployment.
+- **Self-hosted only.** One endpoint. No cloud defaults.
+
+## What you still write
+
+Your handlers, your routes, your data shapes. The library stops at setup.
 
 ## What it is not
 
@@ -59,7 +86,7 @@ pulled in automatically.
 go get github.com/E3TU/appwrite-go-kit
 ```
 
-## Setting up
+## Setup in full
 
 ```go
 cfg := base.Config{
